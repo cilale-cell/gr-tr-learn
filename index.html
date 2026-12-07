@@ -4,18 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Gündelik Yunanca Kelime & Kalıp Kartları</title>
 <style>
   :root {
-    --primary: #0284c7;
-    --primary-dark: #0369a1;
-    --success: #10b981;
-    --danger: #ef4444;
-    --bg: #f0f9ff;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
+    --primary: #0284c7; --primary-dark: #0369a1;
+    --success: #10b981; --danger: #ef4444;
+    --bg: #f0f9ff; --card: #ffffff; --text: #0f172a; --muted: #64748b;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -25,8 +19,7 @@
     display: flex; flex-direction: column; min-height: 100vh;
   }
   header {
-    background: var(--primary); color: #fff;
-    padding: 14px 18px;
+    background: var(--primary); color: #fff; padding: 14px 18px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.12);
   }
@@ -38,132 +31,72 @@
   }
   select { background: #fff; color: var(--text); max-width: 215px; }
   button.tool-btn { background: rgba(255,255,255,0.2); color: #fff; }
-  button.tool-btn:active { background: rgba(255,255,255,0.35); }
   .stats-bar {
     display: flex; justify-content: space-around; background: #fff;
-    padding: 10px; font-size: 0.85rem; font-weight: 600;
-    border-bottom: 1px solid #bae6fd;
+    padding: 10px; font-size: 0.85rem; font-weight: 600; border-bottom: 1px solid #bae6fd;
   }
   .stat-item span { font-weight: 800; }
   main {
     flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 18px; max-width: 680px; width: 100%; margin: 0 auto;
   }
-
-  /* 3D Flip Card Yapısı */
-  .scene {
-    width: 100%;
-    height: 410px;
-    perspective: 1200px;
-    margin-bottom: 18px;
-  }
+  .scene { width: 100%; height: 410px; perspective: 1200px; margin-bottom: 18px; }
   .card-inner {
-    width: 100%;
-    height: 100%;
-    position: relative;
+    width: 100%; height: 100%; position: relative;
     transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
-    transform-style: preserve-3d;
-    cursor: pointer;
+    transform-style: preserve-3d; cursor: pointer;
   }
-  .card-inner.is-flipped {
-    transform: rotateY(180deg);
-  }
+  .card-inner.is-flipped { transform: rotateY(180deg); }
   .card-face {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    background: var(--card);
-    border-radius: 22px;
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background: var(--card); border-radius: 22px;
     box-shadow: 0 10px 28px rgba(2, 132, 199, 0.12);
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    text-align: center;
-    overflow-y: auto;
+    padding: 22px; display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between; text-align: center; overflow-y: auto;
   }
   .card-back {
     transform: rotateY(180deg);
     background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
     border: 2px solid #bae6fd;
   }
-
   .unit-badge {
     background: #e0f2fe; color: var(--primary-dark);
     padding: 5px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
   }
-  .word-main {
-    font-size: 2.05rem; font-weight: 800; color: var(--text); margin: 10px 0 4px;
-    word-break: break-word;
-  }
-  .word-pron {
-    font-size: 1rem; font-weight: 600; color: var(--primary-dark);
-    margin-bottom: 10px; font-style: italic;
-  }
-  .card-actions-top {
-    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
-  }
+  .word-main { font-size: 2rem; font-weight: 800; color: var(--text); margin: 10px 0 4px; word-break: break-word; }
+  .word-pron { font-size: 1rem; font-weight: 600; color: var(--primary-dark); margin-bottom: 10px; font-style: italic; }
+  .card-actions-top { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .icon-btn {
     background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--text);
     padding: 8px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
     cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
   }
-  .icon-btn:active { background: #e2e8f0; }
-
-  .hint-box {
-    margin-top: 10px; width: 100%; display: none; flex-direction: column; align-items: center;
-  }
-  .hint-box img {
-    max-width: 190px; max-height: 120px; border-radius: 12px;
-    border: 2px solid #e2e8f0; background: #f8fafc;
-  }
+  .hint-box { margin-top: 10px; width: 100%; display: none; flex-direction: column; align-items: center; }
+  .hint-box img { max-width: 190px; max-height: 120px; border-radius: 12px; border: 2px solid #e2e8f0; background: #f8fafc; }
   .hint-status { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
-
-  /* Arka Yüz İçeriği */
-  .back-word-small {
-    font-size: 1.05rem; font-weight: 700; color: var(--muted);
-  }
-  .meaning-tr {
-    font-size: 1.75rem; font-weight: 800; color: var(--primary); margin: 4px 0;
-  }
+  .back-word-small { font-size: 1.05rem; font-weight: 700; color: var(--muted); }
+  .meaning-tr { font-size: 1.75rem; font-weight: 800; color: var(--primary); margin: 4px 0; }
   .example-box {
-    background: #e0f2fe;
-    border-left: 4px solid var(--primary);
-    border-radius: 12px;
-    padding: 13px 15px;
-    width: 100%;
-    text-align: left;
+    background: #e0f2fe; border-left: 4px solid var(--primary);
+    border-radius: 12px; padding: 13px 15px; width: 100%; text-align: left;
   }
   .example-header {
     display: flex; justify-content: space-between; align-items: center;
     font-size: 0.74rem; font-weight: 700; color: var(--primary-dark);
     text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
   }
-  .example-el {
-    font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 3px; line-height: 1.35;
-  }
-  .example-pron {
-    font-size: 0.88rem; font-weight: 600; color: var(--primary-dark); margin-bottom: 6px; font-style: italic;
-  }
-  .example-tr {
-    font-size: 0.92rem; color: #334155; line-height: 1.35;
-  }
-
+  .example-el { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 3px; line-height: 1.35; }
+  .example-pron { font-size: 0.88rem; font-weight: 600; color: var(--primary-dark); margin-bottom: 6px; font-style: italic; }
+  .example-tr { font-size: 0.92rem; color: #334155; line-height: 1.35; }
   .tap-hint { font-size: 0.8rem; color: var(--muted); }
-  .controls {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%;
-  }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
   .btn-ctrl {
     padding: 15px; border: none; border-radius: 14px; font-size: 1rem; font-weight: 700;
     color: #fff; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   }
   .btn-unknown { background: var(--danger); }
   .btn-known { background: var(--success); }
-  .btn-ctrl:active { opacity: 0.88; transform: translateY(1px); }
   #fileInput { display: none; }
   .toast {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -177,7 +110,7 @@
 <header>
   <h1>🇬🇷 Gündelik Yunanca</h1>
   <div class="toolbar">
-    <select id="unitSelect" onchange="changeUnit()">
+    <select id="unitSelect" onchange="buildQueue()">
       <option value="ALL">Tüm Kategoriler</option>
       <option value="REVIEW">🔁 Bilemediklerim</option>
     </select>
@@ -196,16 +129,13 @@
 <main>
   <div class="scene">
     <div class="card-inner" id="cardInner" onclick="flipCard()">
-      
-      <!-- ÖN YÜZ -->
       <div class="card-face card-front">
         <div class="unit-badge" id="cardUnit">Kategori</div>
-        
         <div style="width:100%">
           <div class="word-main" id="cardWord">Yükleniyor...</div>
           <div class="word-pron" id="cardPron">(Okunuşu)</div>
           <div class="card-actions-top" onclick="event.stopPropagation()">
-            <button class="icon-btn" onclick="speakGreek(currentWord?.el)">🔊 Dinle</button>
+            <button class="icon-btn" onclick="speakGreek(currentWord && currentWord.el)">🔊 Dinle</button>
             <button class="icon-btn" onclick="fetchVisualHint()">🖼️ İpucu Görseli</button>
           </div>
           <div class="hint-box" id="hintBox" onclick="event.stopPropagation()">
@@ -213,5 +143,339 @@
             <div class="hint-status" id="hintStatus"></div>
           </div>
         </div>
+        <div class="tap-hint" id="frontTapHint">Anlamı ve cümle kalıbı için karta dokun ↻</div>
+      </div>
 
-        <div class="tap-hint" id="frontTapHint">
+      <div class="card-face card-back">
+        <div class="back-word-small" id="backWordTitle">Kelime</div>
+        <div class="meaning-tr" id="cardMeaning">Anlamı</div>
+        <div class="example-box" onclick="event.stopPropagation()">
+          <div class="example-header">
+            <span>Cümle İçinde Kullanımı</span>
+            <button class="icon-btn" style="padding:4px 9px; font-size:0.78rem;" onclick="speakGreek(currentExampleEl)">🔊 Cümleyi Dinle</button>
+          </div>
+          <div class="example-el" id="cardExEl">Ελληνική πρόταση.</div>
+          <div class="example-pron" id="cardExPron">(Okunuşu)</div>
+          <div class="example-tr" id="cardExTr">Türkçe anlamı.</div>
+        </div>
+        <div class="tap-hint">Ön yüze dönmek için karta dokun ↺</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-ctrl btn-unknown" onclick="markWord(false)">❌ Bilemedim (Tekrar Sor)</button>
+    <button class="btn-ctrl btn-known" onclick="markWord(true)">✅ Bildim</button>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const GREEK_WORDS = [
+  {u:"1. Selamlaşma & Nezaket", key:"hello", el:"Γεια σου / Γεια σας", pron:"Ya su / Ya sas", tr:"Merhaba (sen / siz)", ex:"Γεια σας, τι κάνετε;", exPron:"Ya sas, ti kanete?", exTr:"Merhaba, nasılsınız?"},
+  {u:"1. Selamlaşma & Nezaket", key:"morning", el:"Καλημέρα", pron:"Kalimera", tr:"Günaydın", ex:"Καλημέρα! Έναν καφέ, παρακαλώ.", exPron:"Kalimera! Enan kafe, parakalo.", exTr:"Günaydın! Bir kahve, lütfen."},
+  {u:"1. Selamlaşma & Nezaket", key:"evening", el:"Καλησπέρα", pron:"Kalispera", tr:"İyi akşamlar", ex:"Καλησπέρα, έχετε ελεύθερο τραπέζι;", exPron:"Kalispera, ehete elefthero trapezi?", exTr:"İyi akşamlar, boş masanız var mı?"},
+  {u:"1. Selamlaşma & Nezaket", key:"night", el:"Καληνύχτα", pron:"Kalinihta", tr:"İyi geceler", ex:"Καληνύχτα και καλό ξημέρωμα.", exPron:"Kalinihta ke kalo ksimeroma.", exTr:"İyi geceler ve hayırlı sabahlar."},
+  {u:"1. Selamlaşma & Nezaket", key:"thanks", el:"Ευχαριστώ πολύ", pron:"Efharisto poli", tr:"Çok teşekkür ederim", ex:"Ευχαριστώ πολύ για τη βοήθεια.", exPron:"Efharisto poli ya ti voithia.", exTr:"Yardım için çok teşekkür ederim."},
+  {u:"1. Selamlaşma & Nezaket", key:"please", el:"Παρακαλώ", pron:"Parakalo", tr:"Lütfen / Rica ederim", ex:"Τον λογαριασμό, παρακαλώ.", exPron:"Ton logariasmo, parakalo.", exTr:"Hesabı alabilir miyim, lütfen."},
+  {u:"1. Selamlaşma & Nezaket", key:"sorry", el:"Συγγνώμη", pron:"Signomi", tr:"Affedersiniz / Özür dilerim", ex:"Συγγνώμη, πού είναι η τουαλέτα;", exPron:"Signomi, pu ine i tualeta?", exTr:"Affedersiniz, tuvalet nerede?"},
+  {u:"1. Selamlaşma & Nezaket", key:"yes", el:"Ναι", pron:"Ne", tr:"Evet", ex:"Ναι, φυσικά, με χαρά.", exPron:"Ne, fisika, me hara.", exTr:"Evet, elbette, memnuniyetle."},
+  {u:"1. Selamlaşma & Nezaket", key:"no", el:"Όχι", pron:"Ohi", tr:"Hayır", ex:"Όχι, ευχαριστώ, δεν θέλω.", exPron:"Ohi, efharisto, then thelo.", exTr:"Hayır, teşekkürler, istemiyorum."},
+  {u:"1. Selamlaşma & Nezaket", key:"ok", el:"Εντάξει", pron:"Endaksi", tr:"Tamam / Anlaşıldı", ex:"Εντάξει, θα τα πούμε αύριο.", exPron:"Endaksi, tha ta pume avrio.", exTr:"Tamam, yarın görüşürüz."},
+  {u:"1. Selamlaşma & Nezaket", key:"cheers", el:"Στην υγειά μας!", pron:"Stin iya mas!", tr:"Şerefe! / Sağlığımıza!", ex:"Στην υγειά μας! Καλώς ήρθατε.", exPron:"Stin iya mas! Kalos irthate.", exTr:"Sağlığımıza! Hoş geldiniz."},
+  {u:"1. Selamlaşma & Nezaket", key:"goodbye", el:"Αντίο / Τα λέμε", pron:"Adio / Ta leme", tr:"Hoşça kal / Görüşürüz", ex:"Τα λέμε αργότερα, καλή συνέχεια.", exPron:"Ta leme argotera, kali sinehia.", exTr:"Sonra görüşürüz, iyi günler."},
+
+  {u:"2. Temel Cümle Kalıpları", key:"want", el:"Θέλω...", pron:"Thelo...", tr:"İstiyorum...", ex:"Θέλω ένα ποτήρι νερό, παρακαλώ.", exPron:"Thelo ena potiri nero, parakalo.", exTr:"Bir bardak su istiyorum, lütfen."},
+  {u:"2. Temel Cümle Kalıpları", key:"dontwant", el:"Δεν θέλω...", pron:"Then thelo...", tr:"İstemiyorum...", ex:"Δεν θέλω ζάχαρη στον καφέ μου.", exPron:"Then thelo zahari ston kafe mu.", exTr:"Kahvemde şeker istemiyorum."},
+  {u:"2. Temel Cümle Kalıpları", key:"have", el:"Έχετε...;", pron:"Ehete...?", tr:"Sizde ... var mı?", ex:"Έχετε φρέσκο ψάρι σήμερα;", exPron:"Ehete fresko psari simera?", exTr:"Bugün taze balığınız var mı?"},
+  {u:"2. Temel Cümle Kalıpları", key:"howmuch", el:"Πόσο κάνει;", pron:"Poso kani?", tr:"Ne kadar? / Fiyatı nedir?", ex:"Πόσο κάνει αυτό το κιλό;", exPron:"Poso kani afto to kilo?", exTr:"Bunun kilosu ne kadar?"},
+  {u:"2. Temel Cümle Kalıpları", key:"where", el:"Πού είναι...;", pron:"Pu ine...?", tr:"... nerede?", ex:"Πού είναι το κέντρο της πόλης;", exPron:"Pu ine to kendro tis polis?", exTr:"Şehir merkezi nerede?"},
+  {u:"2. Temel Cümle Kalıpları", key:"understand", el:"Δεν καταλαβαίνω", pron:"Then katalaveno", tr:"Anlamıyorum", ex:"Συγγνώμη, δεν καταλαβαίνω ελληνικά.", exPron:"Signomi, then katalaveno ellinika.", exTr:"Üzgünüm, Yunanca anlamıyorum."},
+  {u:"2. Temel Cümle Kalıpları", key:"speak", el:"Μιλάτε αγγλικά;", pron:"Milate anglika?", tr:"İngilizce konuşuyor musunuz?", ex:"Μιλάτε αγγλικά ή τουρκικά;", exPron:"Milate anglika i turkika?", exTr:"İngilizce veya Türkçe konuşuyor musunuz?"},
+  {u:"2. Temel Cümle Kalıpları", key:"can", el:"Μπορώ να...;", pron:"Boro na...?", tr:"... yapabilir miyim?", ex:"Μπορώ να πληρώσω με κάρτα;", exPron:"Boro na pliroso me karta?", exTr:"Kartla ödeyebilir miyim?"},
+  {u:"2. Temel Cümle Kalıpları", key:"like", el:"Μου αρέσει...", pron:"Mu aresi...", tr:"Hoşuma gidiyor / Beğendim...", ex:"Μου αρέσει πολύ αυτό το φαγητό.", exPron:"Mu aresi poli afto to fayito.", exTr:"Bu yemek çok hoşuma gitti."},
+  {u:"2. Temel Cümle Kalıpları", key:"time", el:"Τι ώρα είναι;", pron:"Ti ora ine?", tr:"Saat kaç?", ex:"Τι ώρα ανοίγει το κατάστημα;", exPron:"Ti ora aniyi to katastima?", exTr:"Dükkan saat kaçta açılıyor?"},
+
+  {u:"3. Taverna, Yeme & İçme", key:"menu", el:"Ο κατάλογος", pron:"O katalogos", tr:"Menü / Yemek listesi", ex:"Μπορούμε να δούμε τον κατάλογο;", exPron:"Borume na thume ton katalogo?", exTr:"Menüyü görebilir miyiz?"},
+  {u:"3. Taverna, Yeme & İçme", key:"bill", el:"Ο λογαριασμός", pron:"O logariasmos", tr:"Hesap", ex:"Παρακαλώ, φέρτε μας τον λογαριασμό.", exPron:"Parakalo, ferte mas ton logariasmo.", exTr:"Lütfen, bize hesabı getirin."},
+  {u:"3. Taverna, Yeme & İçme", key:"water", el:"Νερό", pron:"Nero", tr:"Su", ex:"Θέλουμε ένα μπουκάλι κρύο νερό.", exPron:"Thelume ena bukali krio nero.", exTr:"Bir şişe soğuk su istiyoruz."},
+  {u:"3. Taverna, Yeme & İçme", key:"bread", el:"Ψωμί", pron:"Psomi", tr:"Ekmek", ex:"Φέρτε μας λίγο φρέσκο ψωμί.", exPron:"Ferte mas ligo fresko psomi.", exTr:"Bize biraz taze ekmek getirin."},
+  {u:"3. Taverna, Yeme & İçme", key:"meat", el:"Κρέας", pron:"Kreas", tr:"Et", ex:"Προτιμώ ψητό κρέας στα κάρβουνα.", exPron:"Protimo psito kreas sta karvuna.", exTr:"Kömürde ızgara eti tercih ederim."},
+  {u:"3. Taverna, Yeme & İçme", key:"fish", el:"Ψάρι", pron:"Psari", tr:"Balık", ex:"Αυτό το ψάρι είναι σημερινό;", exPron:"Afto to psari ine simerino?", exTr:"Bu balık bugünün (taze) balığı mı?"},
+  {u:"3. Taverna, Yeme & İçme", key:"salad", el:"Χωριάτικη σαλάτα", pron:"Horyatiki salata", tr:"Köy salatası (Yunan salatası)", ex:"Μία χωριάτικη σαλάτα για τη μέση.", exPron:"Mia horyatiki salata ya ti mesi.", exTr:"Ortaya bir köy salatası."},
+  {u:"3. Taverna, Yeme & İçme", key:"cheese", el:"Φέτα / Τυρί", pron:"Feta / Tiri", tr:"Beyaz peynir / Peynir", ex:"Θέλουμε ψητή φέτα με μέλι.", exPron:"Thelume psiti feta me meli.", exTr:"Ballı kızarmış feta peyniri istiyoruz."},
+  {u:"3. Taverna, Yeme & İçme", key:"octopus", el:"Χταπόδι", pron:"Htapothi", tr:"Ahtapot", ex:"Έχετε χταπόδι στα κάρβουνα;", exPron:"Ehete htapothi sta karvuna?", exTr:"Izgara ahtapotunuz var mı?"},
+  {u:"3. Taverna, Yeme & İçme", key:"calamari", el:"Καλαμαράκια", pron:"Kalamarakya", tr:"Kalamar", ex:"Μία μερίδα τηγανητά καλαμαράκια.", exPron:"Mia meritha tiganita kalamarakya.", exTr:"Bir porsiyon kızarmış kalamar."},
+  {u:"3. Taverna, Yeme & İçme", key:"coffee", el:"Καφές (σκέτος / μέτριος / γλυκός)", pron:"Kafes (sketos / metrios / glikos)", tr:"Kahve (sade / orta / şekerli)", ex:"Έναν ελληνικό καφέ μέτριο, παρακαλώ.", exPron:"Enan elliniko kafe metrio, parakalo.", exTr:"Bir orta kahve, lütfen."},
+  {u:"3. Taverna, Yeme & İçme", key:"tsipouro", el:"Τσίπουρο χωρίς γλυκάνισο", pron:"Tsipuro horis glikaniso", tr:"Anasonsuz tsipouro", ex:"Ένα καραφάκι τσίπουρο χωρίς γλυκάνισο.", exPron:"Ena karafaki tsipuro horis glikaniso.", exTr:"Bir küçük sürahi anasonsuz tsipouro."},
+  {u:"3. Taverna, Yeme & İçme", key:"delicious", el:"Πολύ νόστιμο!", pron:"Poli nostimo!", tr:"Çok lezzetli!", ex:"Όλα ήταν πολύ νόστιμα, συγχαρητήρια!", exPron:"Ola itan poli nostima, sinharitiria!", exTr:"Her şey çok lezzetliydi, tebrikler!"},
+  {u:"3. Taverna, Yeme & İçme", key:"ice", el:"Πάγος", pron:"Pagos", tr:"Buz", ex:"Χωρίς πάγο, παρακαλώ.", exPron:"Horis pago, parakalo.", exTr:"Buzsuz olsun, lütfen."},
+
+  {u:"4. Alışveriş & Pazar", key:"open", el:"Ανοιχτό", pron:"Anihto", tr:"Açık", ex:"Το σούπερ μάρκετ είναι ανοιχτό σήμερα;", exPron:"To super market ine anihto simera?", exTr:"Süpermarket bugün açık mı?"},
+  {u:"4. Alışveriş & Pazar", key:"closed", el:"Κλειστό", pron:"Klisto", tr:"Kapalı", ex:"Την Κυριακή τα μαγαζιά είναι κλειστά.", exPron:"Tin Kiryaki ta magazia ine klista.", exTr:"Pazar günü dükkanlar kapalıdır."},
+  {u:"4. Alışveriş & Pazar", key:"card", el:"Κάρτα / Μετρητά", pron:"Karta / Metrita", tr:"Kart / Nakit", ex:"Πληρώνω με κάρτα ή με μετρητά;", exPron:"Plirono me karta i me metrita?", exTr:"Kartla mı nakit mi ödeyeyim?"},
+  {u:"4. Alışveriş & Pazar", key:"receipt", el:"Απόδειξη", pron:"Apothiksi", tr:"Fiş / Fatura", ex:"Ορίστε η απόδειξή σας.", exPron:"Oriste i apothiksi sas.", exTr:"Buyurun fişiniz."},
+  {u:"4. Alışveriş & Pazar", key:"bag", el:"Σακούλα", pron:"Sakula", tr:"Poşet / Torba", ex:"Χρειάζομαι μία μεγάλη σακούλα.", exPron:"Hriazome mia megali sakula.", exTr:"Büyük bir poşete ihtiyacım var."},
+  {u:"4. Alışveriş & Pazar", key:"cheap", el:"Φθηνό / Ακριβό", pron:"Fthino / Akrivo", tr:"Ucuz / Pahalı", ex:"Είναι πολύ καλή τιμή, είναι φθηνό.", exPron:"Ine poli kali timi, ine fthino.", exTr:"Çok iyi fiyat, ucuz."},
+  {u:"4. Alışveriş & Pazar", key:"bakery", el:"Φούρνος", pron:"Furnos", tr:"Fırın", ex:"Πάω στον φούρνο για τυρόπιτα.", exPron:"Pao ston furno ya tiropita.", exTr:"Peynirli börek için fırına gidiyorum."},
+  {u:"4. Alışveriş & Pazar", key:"pharmacy", el:"Φαρμακείο", pron:"Farmakio", tr:"Eczane", ex:"Υπάρχει φαρμακείο εδώ κοντά;", exPron:"Iparhi farmakio etho konda?", exTr:"Buralarda yakında eczane var mı?"},
+
+  {u:"5. Yol Tarifi & Ulaşım", key:"straight", el:"Ευθεία", pron:"Efthia", tr:"Dümdüz", ex:"Πηγαίνετε ευθεία για διακόσια μέτρα.", exPron:"Piyenete efthia ya thiakosya metra.", exTr:"İki yüz metre dümdüz gidin."},
+  {u:"5. Yol Tarifi & Ulaşım", key:"left", el:"Αριστερά", pron:"Aristera", tr:"Sol / Sola", ex:"Στρίψτε αριστερά στο φανάρι.", exPron:"Stripste aristera sto fanari.", exTr:"Trafik ışığında sola dönün."},
+  {u:"5. Yol Tarifi & Ulaşım", key:"right", el:"Δεξιά", pron:"Theksia", tr:"Sağ / Sağa", ex:"Η παραλία είναι στα δεξιά σας.", exPron:"I paralia ine sta theksia sas.", exTr:"Plaj sağ tarafınızda."},
+  {u:"5. Yol Tarifi & Ulaşım", key:"near", el:"Κοντά / Μακριά", pron:"Konda / Makria", tr:"Yakın / Uzak", ex:"Το λιμάνι είναι πολύ κοντά με τα πόδια.", exPron:"To limani ine poli konda me ta pothya.", exTr:"Liman yürüyerek çok yakın."},
+  {u:"5. Yol Tarifi & Ulaşım", key:"parking", el:"Πάρκινγκ", pron:"Parking", tr:"Otopark", ex:"Πού μπορώ να παρκάρω το αυτοκίνητο;", exPron:"Pu boro na parkaro to aftokinito?", exTr:"Arabayı nereye park edebilirim?"},
+  {u:"5. Yol Tarifi & Ulaşım", key:"gas", el:"Βενζινάδικο", pron:"Venzinathiko", tr:"Benzin istasyonu", ex:"Χρειάζομαι βενζινάδικο ή φορτιστή.", exPron:"Hriazome venzinathiko i fortisti.", exTr:"Benzin veya şarj istasyonuna ihtiyacım var."},
+  {u:"5. Yol Tarifi & Ulaşım", key:"border", el:"Σύνορα / Τελωνείο", pron:"Sinora / Telonio", tr:"Sınır / Gümrük", ex:"Πόση ώρα απέχουν τα σύνορα;", exPron:"Posi ora apehun ta sinora?", exTr:"Sınır ne kadar mesafede?"},
+  {u:"5. Yol Tarifi & Ulaşım", key:"beach", el:"Παραλία / Θάλασσα", pron:"Paralia / Thalassa", tr:"Plaj / Deniz", ex:"Πάμε για μπάνιο στη θάλασσα.", exPron:"Pame ya banyo sti thalassa.", exTr:"Denize yüzmeye gidiyoruz."},
+
+  {u:"6. Zaman & Günlük İfadeler", key:"today", el:"Σήμερα", pron:"Simera", tr:"Bugün", ex:"Σήμερα έχει πολύ ωραίο καιρό.", exPron:"Simera ehi poli oreo kero.", exTr:"Bugün hava çok güzel."},
+  {u:"6. Zaman & Günlük İfadeler", key:"tomorrow", el:"Αύριο", pron:"Avrio", tr:"Yarın", ex:"Αύριο το πρωί θα φύγουμε νωρίς.", exPron:"Avrio to proi tha figume noris.", exTr:"Yarın sabah erken yola çıkacağız."},
+  {u:"6. Zaman & Günlük İfadeler", key:"yesterday", el:"Χθες", pron:"Hthes", tr:"Dün", ex:"Χθες φάγαμε σε μια ωραία ταβέρνα.", exPron:"Hthes fagame se mia orea taverna.", exTr:"Dün güzel bir tavernada yemek yedik."},
+  {u:"6. Zaman & Günlük İfadeler", key:"now", el:"Τώρα / Αμέσως", pron:"Tora / Amesos", tr:"Şimdi / Hemen", ex:"Ερχόμαστε τώρα, σε πέντε λεπτά.", exPron:"Erhomaste tora, se pende lepta.", exTr:"Şimdi geliyoruz, beş dakika içinde."},
+  {u:"6. Zaman & Günlük İfadeler", key:"wait", el:"Περιμένετε", pron:"Perimenete", tr:"Bekleyin", ex:"Περιμένετε ένα λεπτό, παρακαλώ.", exPron:"Perimenete ena lepto, parakalo.", exTr:"Bir dakika bekleyin, lütfen."},
+  {u:"6. Zaman & Günlük İfadeler", key:"help", el:"Βοήθεια!", pron:"Voithia!", tr:"Yardım! / İmdat!", ex:"Μπορείτε να με βοηθήσετε;", exPron:"Borite na me voithisete?", exTr:"Bana yardım edebilir misiniz?"},
+  {u:"6. Zaman & Günlük İfadeler", key:"problem", el:"Κανένα πρόβλημα", pron:"Kanena provlima", tr:"Sorun değil / Problem yok", ex:"Μην ανησυχείτε, κανένα πρόβλημα.", exPron:"Min anisihite, kanena provlima.", exTr:"Endişelenmeyin, hiç sorun değil."},
+  {u:"6. Zaman & Günlük İfadeler", key:"hot", el:"Ζέστη / Κρύο", pron:"Zesti / Krio", tr:"Sıcak / Soğuk", ex:"Σήμερα κάνει πολλή ζέστη.", exPron:"Simera kani polli zesti.", exTr:"Bugün hava çok sıcak."}
+];
+
+let allWords = [];
+let knownSet = new Set();
+let reviewSet = new Set();
+let queue = [];
+let currentWord = null;
+let currentExampleEl = "";
+
+function init() {
+  let savedCustom = [];
+  try {
+    savedCustom = JSON.parse(localStorage.getItem("greek_custom_words") || "[]");
+    knownSet = new Set(JSON.parse(localStorage.getItem("greek_known") || "[]"));
+    reviewSet = new Set(JSON.parse(localStorage.getItem("greek_review") || "[]"));
+  } catch (e) {
+    savedCustom = [];
+    knownSet = new Set();
+    reviewSet = new Set();
+  }
+  allWords = [...GREEK_WORDS, ...savedCustom];
+  populateUnitSelect();
+  buildQueue();
+}
+
+function populateUnitSelect() {
+  const select = document.getElementById("unitSelect");
+  const currentVal = select.value;
+  select.innerHTML = `
+    <option value="ALL">Tüm Kategoriler (${allWords.length})</option>
+    <option value="REVIEW">🔁 Bilemediklerim (${reviewSet.size})</option>
+  `;
+  const units = [...new Set(allWords.map(w => w.u))];
+  units.forEach(u => {
+    const opt = document.createElement("option");
+    opt.value = u;
+    opt.textContent = u;
+    select.appendChild(opt);
+  });
+  if ([...select.options].some(o => o.value === currentVal)) {
+    select.value = currentVal;
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem("greek_known", JSON.stringify([...knownSet]));
+    localStorage.setItem("greek_review", JSON.stringify([...reviewSet]));
+  } catch (e) {}
+  populateUnitSelect();
+}
+
+function buildQueue() {
+  const unit = document.getElementById("unitSelect").value;
+  let pool = [];
+  if (unit === "REVIEW") {
+    pool = allWords.filter(w => reviewSet.has(w.el));
+  } else if (unit === "ALL") {
+    pool = allWords.filter(w => !knownSet.has(w.el));
+  } else {
+    pool = allWords.filter(w => w.u === unit && !knownSet.has(w.el));
+  }
+  queue = pool.sort(() => Math.random() - 0.5);
+  updateStats();
+  nextCard();
+}
+
+function updateStats() {
+  document.getElementById("statRemaining").textContent = queue.length;
+  document.getElementById("statKnown").textContent = knownSet.size;
+  document.getElementById("statReview").textContent = reviewSet.size;
+}
+
+function flipCard() {
+  if (!currentWord) return;
+  document.getElementById("cardInner").classList.toggle("is-flipped");
+}
+
+function nextCard() {
+  document.getElementById("cardInner").classList.remove("is-flipped");
+  document.getElementById("hintBox").style.display = "none";
+  document.getElementById("hintImg").src = "";
+  document.getElementById("hintStatus").textContent = "";
+  document.getElementById("frontTapHint").style.display = "block";
+
+  if (queue.length === 0) {
+    currentWord = null;
+    document.getElementById("cardUnit").textContent = "Tamamlandı 🎉";
+    document.getElementById("cardWord").textContent = "Μπράβο!";
+    document.getElementById("cardPron").textContent = "(Bravo! Tüm kartlar bitti)";
+    document.getElementById("backWordTitle").textContent = "Tebrikler";
+    document.getElementById("cardMeaning").textContent = "Başka kategori seçebilir veya sıfırlayabilirsiniz.";
+    document.getElementById("cardExEl").textContent = "Πολύ καλά! Τελείωσες όλες τις κάρτες.";
+    document.getElementById("cardExPron").textContent = "(Poli kala! Telioses oles tis kartes.)";
+    document.getElementById("cardExTr").textContent = "Çok iyi! Tüm kartları bitirdin.";
+    updateStats();
+    return;
+  }
+
+  currentWord = queue[0];
+  document.getElementById("cardUnit").textContent = currentWord.u;
+  document.getElementById("cardWord").textContent = currentWord.el;
+  document.getElementById("cardPron").textContent = currentWord.pron ? `(${currentWord.pron})` : "";
+  document.getElementById("backWordTitle").textContent = currentWord.el;
+  document.getElementById("cardMeaning").textContent = currentWord.tr;
+
+  currentExampleEl = currentWord.ex || currentWord.el;
+  document.getElementById("cardExEl").textContent = currentExampleEl;
+  document.getElementById("cardExPron").textContent = currentWord.exPron ? `(${currentWord.exPron})` : "";
+  document.getElementById("cardExTr").textContent = currentWord.exTr || currentWord.tr;
+  updateStats();
+}
+
+function markWord(isKnown) {
+  if (!currentWord) return;
+  const wordObj = queue.shift();
+  if (isKnown) {
+    knownSet.add(wordObj.el);
+    reviewSet.delete(wordObj.el);
+  } else {
+    reviewSet.add(wordObj.el);
+    knownSet.delete(wordObj.el);
+    queue.splice(Math.min(3, queue.length), 0, wordObj);
+  }
+  saveState();
+  nextCard();
+}
+
+function speakGreek(text) {
+  if (!text || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const cleanText = text.replace(/\(.*?\)/g, "").replace(/\//g, ",").trim();
+  const utter = new SpeechSynthesisUtterance(cleanText);
+  utter.lang = "el-GR";
+  utter.rate = 0.88;
+  window.speechSynthesis.speak(utter);
+}
+
+function fetchVisualHint() {
+  if (!currentWord) return;
+  const hintBox = document.getElementById("hintBox");
+  const hintImg = document.getElementById("hintImg");
+  const hintStatus = document.getElementById("hintStatus");
+
+  hintBox.style.display = "flex";
+  document.getElementById("frontTapHint").style.display = "none";
+
+  const hexMap = {
+    "hello": "1f44b", "morning": "1f305", "evening": "1f306", "night": "1f319",
+    "thanks": "1f64f", "please": "1f932", "sorry": "1f647", "yes": "2705",
+    "no": "274c", "ok": "1f44c", "cheers": "1f942", "goodbye": "1f44b",
+    "want": "1f64b", "dontwant": "1f645", "have": "1f932", "howmuch": "1f4b6",
+    "where": "1f4cd", "understand": "1f914", "speak": "1f5e3", "can": "1f44d",
+    "like": "1f60b", "time": "23f0",
+    "menu": "1f4d6", "bill": "1f9fe", "water": "1f4a7", "bread": "1f35e",
+    "meat": "1f969", "fish": "1f41f", "salad": "1f957", "cheese": "1f9c0",
+    "octopus": "1f419", "calamari": "1f991", "coffee": "2615", "tsipouro": "1f943",
+    "delicious": "1f60b", "ice": "1f9ca",
+    "open": "1f7e2", "closed": "1f512", "card": "1f4b3", "receipt": "1f9fe",
+    "bag": "1f6cd", "cheap": "1f3f7", "bakery": "1f950", "pharmacy": "1f48a",
+    "straight": "2b06", "left": "2b05", "right": "27a1", "near": "1f6b6",
+    "parking": "1f17f", "gas": "26fd", "border": "1f6c2", "beach": "1f3d6",
+    "today": "1f4c5", "tomorrow": "23ed", "yesterday": "23ee", "now": "23f1",
+    "wait": "23f3", "help": "1f198", "problem": "1f44d", "hot": "1f321"
+  };
+
+  if (currentWord.key && hexMap[currentWord.key]) {
+    hintImg.src = `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${hexMap[currentWord.key]}.svg`;
+    hintImg.style.width = "105px";
+    hintImg.style.height = "105px";
+    hintImg.style.padding = "10px";
+    hintImg.style.objectFit = "contain";
+    hintImg.style.display = "block";
+    hintStatus.textContent = "Anlamı ve cümleyi görmek için karta dokunun ↻";
+  } else {
+    hintImg.style.display = "none";
+    hintStatus.textContent = "Anlamı ve cümleyi görmek için karta dokunun ↻";
+  }
+}
+
+function handleTxtUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const lines = e.target.result.split(/\r?\n/);
+    const customList = JSON.parse(localStorage.getItem("greek_custom_words") || "[]");
+    const existingSet = new Set(allWords.map(w => w.el.toLowerCase()));
+    let addedCount = 0;
+
+    lines.forEach(line => {
+      const clean = line.trim();
+      if (!clean) return;
+      const parts = clean.split(/\t| - | : |;/);
+      if (parts.length >= 2) {
+        const el = parts[0].trim();
+        const pron = parts.length >= 3 ? parts[1].trim() : "";
+        const tr = parts.length >= 3 ? parts[2].trim() : parts[1].trim();
+        const ex = parts[3] ? parts[3].trim() : el;
+        const exPron = parts[4] ? parts[4].trim() : pron;
+        const exTr = parts[5] ? parts[5].trim() : tr;
+        if (el && tr && !existingSet.has(el.toLowerCase())) {
+          const item = { u: "📂 Eklenenler (TXT)", el, pron, tr, ex, exPron, exTr };
+          customList.push(item);
+          allWords.push(item);
+          existingSet.add(el.toLowerCase());
+          addedCount++;
+        }
+      }
+    });
+
+    localStorage.setItem("greek_custom_words", JSON.stringify(customList));
+    populateUnitSelect();
+    document.getElementById("unitSelect").value = "📂 Eklenenler (TXT)";
+    buildQueue();
+    showToast(`${addedCount} yeni Yunanca ifade eklendi!`);
+    event.target.value = "";
+  };
+  reader.readAsText(file, "UTF-8");
+}
+
+function resetProgress() {
+  if (!confirm("Tüm ilerleme sıfırlansın mı?")) return;
+  knownSet.clear();
+  reviewSet.clear();
+  saveState();
+  buildQueue();
+  showToast("İlerleme sıfırlandı.");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  setTimeout(() => { t.style.display = "none"; }, 2800);
+}
+
+window.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
