@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Gündelik Yunanca Kelime & Kalıp Kartları</title>
+<style>
+  :root {
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg: #f0f9ff;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    display: flex; flex-direction: column; min-height: 100vh;
+  }
+  header {
+    background: var(--primary); color: #fff;
+    padding: 14px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  header h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, button.tool-btn {
+    padding: 8px 12px; border-radius: 8px; border: none;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  }
+  select { background: #fff; color: var(--text); max-width: 215px; }
+  button.tool-btn { background: rgba(255,255,255,0.2); color: #fff; }
+  button.tool-btn:active { background: rgba(255,255,255,0.35); }
+  .stats-bar {
+    display: flex; justify-content: space-around; background: #fff;
+    padding: 10px; font-size: 0.85rem; font-weight: 600;
+    border-bottom: 1px solid #bae6fd;
+  }
+  .stat-item span { font-weight: 800; }
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 18px; max-width: 680px; width: 100%; margin: 0 auto;
+  }
+
+  /* 3D Flip Card Yapısı */
+  .scene {
+    width: 100%;
+    height: 410px;
+    perspective: 1200px;
+    margin-bottom: 18px;
+  }
+  .card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+  .card-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+  .card-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--card);
+    border-radius: 22px;
+    box-shadow: 0 10px 28px rgba(2, 132, 199, 0.12);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    overflow-y: auto;
+  }
+  .card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+    border: 2px solid #bae6fd;
+  }
+
+  .unit-badge {
+    background: #e0f2fe; color: var(--primary-dark);
+    padding: 5px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+  }
+  .word-main {
+    font-size: 2.05rem; font-weight: 800; color: var(--text); margin: 10px 0 4px;
+    word-break: break-word;
+  }
+  .word-pron {
+    font-size: 1rem; font-weight: 600; color: var(--primary-dark);
+    margin-bottom: 10px; font-style: italic;
+  }
+  .card-actions-top {
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  }
+  .icon-btn {
+    background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--text);
+    padding: 8px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .icon-btn:active { background: #e2e8f0; }
+
+  .hint-box {
+    margin-top: 10px; width: 100%; display: none; flex-direction: column; align-items: center;
+  }
+  .hint-box img {
+    max-width: 190px; max-height: 120px; border-radius: 12px;
+    border: 2px solid #e2e8f0; background: #f8fafc;
+  }
+  .hint-status { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+  /* Arka Yüz İçeriği */
+  .back-word-small {
+    font-size: 1.05rem; font-weight: 700; color: var(--muted);
+  }
+  .meaning-tr {
+    font-size: 1.75rem; font-weight: 800; color: var(--primary); margin: 4px 0;
+  }
+  .example-box {
+    background: #e0f2fe;
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 13px 15px;
+    width: 100%;
+    text-align: left;
+  }
+  .example-header {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.74rem; font-weight: 700; color: var(--primary-dark);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
+  }
+  .example-el {
+    font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 3px; line-height: 1.35;
+  }
+  .example-pron {
+    font-size: 0.88rem; font-weight: 600; color: var(--primary-dark); margin-bottom: 6px; font-style: italic;
+  }
+  .example-tr {
+    font-size: 0.92rem; color: #334155; line-height: 1.35;
+  }
+
+  .tap-hint { font-size: 0.8rem; color: var(--muted); }
+  .controls {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%;
+  }
+  .btn-ctrl {
+    padding: 15px; border: none; border-radius: 14px; font-size: 1rem; font-weight: 700;
+    color: #fff; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .btn-unknown { background: var(--danger); }
+  .btn-known { background: var(--success); }
+  .btn-ctrl:active { opacity: 0.88; transform: translateY(1px); }
+  #fileInput { display: none; }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 10px;
+    font-size: 0.88rem; font-weight: 600; display: none; z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇬🇷 Gündelik Yunanca</h1>
+  <div class="toolbar">
+    <select id="unitSelect" onchange="changeUnit()">
+      <option value="ALL">Tüm Kategoriler</option>
+      <option value="REVIEW">🔁 Bilemediklerim</option>
+    </select>
+    <button class="tool-btn" onclick="document.getElementById('fileInput').click()">📂 TXT Yükle</button>
+    <button class="tool-btn" onclick="resetProgress()">Sıfırla</button>
+    <input type="file" id="fileInput" accept=".txt,text/plain" onchange="handleTxtUpload(event)">
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-item">Kalan: <span id="statRemaining" style="color:var(--primary)">0</span></div>
+  <div class="stat-item">Bildim: <span id="statKnown" style="color:var(--success)">0</span></div>
+  <div class="stat-item">Tekrar: <span id="statReview" style="color:var(--danger)">0</span></div>
+</div>
+
+<main>
+  <div class="scene">
+    <div class="card-inner" id="cardInner" onclick="flipCard()">
+      
+      <!-- ÖN YÜZ -->
+      <div class="card-face card-front">
+        <div class="unit-badge" id="cardUnit">Kategori</div>
+        
+        <div style="width:100%">
+          <div class="word-main" id="cardWord">Yükleniyor...</div>
+          <div class="word-pron" id="cardPron">(Okunuşu)</div>
+          <div class="card-actions-top" onclick="event.stopPropagation()">
+            <button class="icon-btn" onclick="speakGreek(currentWord?.el)">🔊 Dinle</button>
+            <button class="icon-btn" onclick="fetchVisualHint()">🖼️ İpucu Görseli</button>
+          </div>
+          <div class="hint-box" id="hintBox" onclick="event.stopPropagation()">
+            <img id="hintImg" src="" alt="Görsel İpucu">
+            <div class="hint-status" id="hintStatus"></div>
+          </div>
+        </div>
+
+        <div class="tap-hint" id="frontTapHint">
