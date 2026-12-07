@@ -29,7 +29,7 @@
     padding: 8px 12px; border-radius: 8px; border: none;
     font-size: 0.9rem; font-weight: 600; cursor: pointer;
   }
-  select { background: #fff; color: var(--text); max-width: 215px; }
+  select { background: #fff; color: var(--text); max-width: 225px; }
   button.tool-btn { background: rgba(255,255,255,0.2); color: #fff; }
   .stats-bar {
     display: flex; justify-content: space-around; background: #fff;
@@ -54,6 +54,7 @@
     box-shadow: 0 10px 28px rgba(2, 132, 199, 0.12);
     padding: 22px; display: flex; flex-direction: column;
     align-items: center; justify-content: space-between; text-align: center; overflow-y: auto;
+    user-select: none; -webkit-user-select: none;
   }
   .card-back {
     transform: rotateY(180deg);
@@ -71,7 +72,9 @@
     background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--text);
     padding: 8px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
     cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    position: relative; z-index: 2;
   }
+  .icon-btn:active { background: #e2e8f0; }
   .hint-box { margin-top: 10px; width: 100%; display: none; flex-direction: column; align-items: center; }
   .hint-box img { max-width: 190px; max-height: 120px; border-radius: 12px; border: 2px solid #e2e8f0; background: #f8fafc; }
   .hint-status { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
@@ -128,17 +131,17 @@
 
 <main>
   <div class="scene">
-    <div class="card-inner" id="cardInner" onclick="flipCard()">
+    <div class="card-inner" id="cardInner" onclick="handleCardClick(event)">
       <div class="card-face card-front">
         <div class="unit-badge" id="cardUnit">Kategori</div>
         <div style="width:100%">
           <div class="word-main" id="cardWord">Yükleniyor...</div>
           <div class="word-pron" id="cardPron">(Okunuşu)</div>
-          <div class="card-actions-top" onclick="event.stopPropagation()">
-            <button class="icon-btn" onclick="speakGreek(currentWord && currentWord.el)">🔊 Dinle</button>
-            <button class="icon-btn" onclick="fetchVisualHint()">🖼️ İpucu Görseli</button>
+          <div class="card-actions-top">
+            <button type="button" class="icon-btn" onclick="speakGreek(currentWord && currentWord.el)">🔊 Dinle</button>
+            <button type="button" class="icon-btn" onclick="fetchVisualHint()">🖼️ İpucu Görseli</button>
           </div>
-          <div class="hint-box" id="hintBox" onclick="event.stopPropagation()">
+          <div class="hint-box" id="hintBox">
             <img id="hintImg" src="" alt="Görsel İpucu">
             <div class="hint-status" id="hintStatus"></div>
           </div>
@@ -149,10 +152,10 @@
       <div class="card-face card-back">
         <div class="back-word-small" id="backWordTitle">Kelime</div>
         <div class="meaning-tr" id="cardMeaning">Anlamı</div>
-        <div class="example-box" onclick="event.stopPropagation()">
+        <div class="example-box">
           <div class="example-header">
             <span>Cümle İçinde Kullanımı</span>
-            <button class="icon-btn" style="padding:4px 9px; font-size:0.78rem;" onclick="speakGreek(currentExampleEl)">🔊 Cümleyi Dinle</button>
+            <button type="button" class="icon-btn" style="padding:4px 9px; font-size:0.78rem;" onclick="speakGreek(currentExampleEl)">🔊 Cümleyi Dinle</button>
           </div>
           <div class="example-el" id="cardExEl">Ελληνική πρόταση.</div>
           <div class="example-pron" id="cardExPron">(Okunuşu)</div>
@@ -164,8 +167,8 @@
   </div>
 
   <div class="controls">
-    <button class="btn-ctrl btn-unknown" onclick="markWord(false)">❌ Bilemedim (Tekrar Sor)</button>
-    <button class="btn-ctrl btn-known" onclick="markWord(true)">✅ Bildim</button>
+    <button type="button" class="btn-ctrl btn-unknown" onclick="markWord(false)">❌ Bilemedim (Tekrar Sor)</button>
+    <button type="button" class="btn-ctrl btn-known" onclick="markWord(true)">✅ Bildim</button>
   </div>
 </main>
 
@@ -173,6 +176,7 @@
 
 <script>
 const GREEK_WORDS = [
+  // 1. Selamlaşma & Nezaket
   {u:"1. Selamlaşma & Nezaket", key:"hello", el:"Γεια σου / Γεια σας", pron:"Ya su / Ya sas", tr:"Merhaba (sen / siz)", ex:"Γεια σας, τι κάνετε;", exPron:"Ya sas, ti kanete?", exTr:"Merhaba, nasılsınız?"},
   {u:"1. Selamlaşma & Nezaket", key:"morning", el:"Καλημέρα", pron:"Kalimera", tr:"Günaydın", ex:"Καλημέρα! Έναν καφέ, παρακαλώ.", exPron:"Kalimera! Enan kafe, parakalo.", exTr:"Günaydın! Bir kahve, lütfen."},
   {u:"1. Selamlaşma & Nezaket", key:"evening", el:"Καλησπέρα", pron:"Kalispera", tr:"İyi akşamlar", ex:"Καλησπέρα, έχετε ελεύθερο τραπέζι;", exPron:"Kalispera, ehete elefthero trapezi?", exTr:"İyi akşamlar, boş masanız var mı?"},
@@ -185,7 +189,11 @@ const GREEK_WORDS = [
   {u:"1. Selamlaşma & Nezaket", key:"ok", el:"Εντάξει", pron:"Endaksi", tr:"Tamam / Anlaşıldı", ex:"Εντάξει, θα τα πούμε αύριο.", exPron:"Endaksi, tha ta pume avrio.", exTr:"Tamam, yarın görüşürüz."},
   {u:"1. Selamlaşma & Nezaket", key:"cheers", el:"Στην υγειά μας!", pron:"Stin iya mas!", tr:"Şerefe! / Sağlığımıza!", ex:"Στην υγειά μας! Καλώς ήρθατε.", exPron:"Stin iya mas! Kalos irthate.", exTr:"Sağlığımıza! Hoş geldiniz."},
   {u:"1. Selamlaşma & Nezaket", key:"goodbye", el:"Αντίο / Τα λέμε", pron:"Adio / Ta leme", tr:"Hoşça kal / Görüşürüz", ex:"Τα λέμε αργότερα, καλή συνέχεια.", exPron:"Ta leme argotera, kali sinehia.", exTr:"Sonra görüşürüz, iyi günler."},
+  {u:"1. Selamlaşma & Nezaket", key:"welcome", el:"Καλώς ήρθατε", pron:"Kalos irthate", tr:"Hoş geldiniz", ex:"Καλώς ήρθατε στην Ελλάδα!", exPron:"Kalos irthate stin Ellatha!", exTr:"Yunanistan'a hoş geldiniz!"},
+  {u:"1. Selamlaşma & Nezaket", key:"howareyou", el:"Τι κάνεις; / Καλά είμαι", pron:"Ti kanis? / Kala ime", tr:"Nasılsın? / İyiyim", ex:"Είμαι πολύ καλά, εσύ τι κάνεις;", exPron:"Ime poli kala, esi ti kanis?", exTr:"Çok iyiyim, sen nasılsın?"},
+  {u:"1. Selamlaşma & Nezaket", key:"bonappetit", el:"Καλή όρεξη!", pron:"Kali oreksi!", tr:"Afiyet olsun!", ex:"Καλή όρεξη σε όλους!", exPron:"Kali oreksi se olus!", exTr:"Herkese afiyet olsun!"},
 
+  // 2. Temel Cümle Kalıpları
   {u:"2. Temel Cümle Kalıpları", key:"want", el:"Θέλω...", pron:"Thelo...", tr:"İstiyorum...", ex:"Θέλω ένα ποτήρι νερό, παρακαλώ.", exPron:"Thelo ena potiri nero, parakalo.", exTr:"Bir bardak su istiyorum, lütfen."},
   {u:"2. Temel Cümle Kalıpları", key:"dontwant", el:"Δεν θέλω...", pron:"Then thelo...", tr:"İstemiyorum...", ex:"Δεν θέλω ζάχαρη στον καφέ μου.", exPron:"Then thelo zahari ston kafe mu.", exTr:"Kahvemde şeker istemiyorum."},
   {u:"2. Temel Cümle Kalıpları", key:"have", el:"Έχετε...;", pron:"Ehete...?", tr:"Sizde ... var mı?", ex:"Έχετε φρέσκο ψάρι σήμερα;", exPron:"Ehete fresko psari simera?", exTr:"Bugün taze balığınız var mı?"},
@@ -196,7 +204,12 @@ const GREEK_WORDS = [
   {u:"2. Temel Cümle Kalıpları", key:"can", el:"Μπορώ να...;", pron:"Boro na...?", tr:"... yapabilir miyim?", ex:"Μπορώ να πληρώσω με κάρτα;", exPron:"Boro na pliroso me karta?", exTr:"Kartla ödeyebilir miyim?"},
   {u:"2. Temel Cümle Kalıpları", key:"like", el:"Μου αρέσει...", pron:"Mu aresi...", tr:"Hoşuma gidiyor / Beğendim...", ex:"Μου αρέσει πολύ αυτό το φαγητό.", exPron:"Mu aresi poli afto to fayito.", exTr:"Bu yemek çok hoşuma gitti."},
   {u:"2. Temel Cümle Kalıpları", key:"time", el:"Τι ώρα είναι;", pron:"Ti ora ine?", tr:"Saat kaç?", ex:"Τι ώρα ανοίγει το κατάστημα;", exPron:"Ti ora aniyi to katastima?", exTr:"Dükkan saat kaçta açılıyor?"},
+  {u:"2. Temel Cümle Kalıpları", key:"know", el:"Δεν ξέρω", pron:"Then ksero", tr:"Bilmiyorum", ex:"Συγγνώμη, δεν ξέρω τον δρόμο.", exPron:"Signomi, then ksero ton thromo.", exTr:"Üzgünüm, yolu bilmiyorum."},
+  {u:"2. Temel Cümle Kalıpları", key:"need", el:"Χρειάζομαι...", pron:"Hriazome...", tr:"İhtiyacım var...", ex:"Χρειάζομαι λίγη βοήθεια.", exPron:"Hriazome ligi voithia.", exTr:"Biraz yardıma ihtiyacım var."},
+  {u:"2. Temel Cümle Kalıpları", key:"thereis", el:"Υπάρχει...;", pron:"Iparhi...?", tr:"... var mı? / Bulunur mu?", ex:"Υπάρχει πάρκινγκ εδώ κοντά;", exPron:"Iparhi parking etho konda?", exTr:"Buralarda yakında otopark var mı?"},
+  {u:"2. Temel Cümle Kalıpları", key:"whatisthis", el:"Τι είναι αυτό;", pron:"Ti ine afto?", tr:"Bu nedir?", ex:"Τι είναι αυτό το πιάτο;", exPron:"Ti ine afto to pyato?", exTr:"Bu yemek (tabak) nedir?"},
 
+  // 3. Taverna, Yeme & İçme
   {u:"3. Taverna, Yeme & İçme", key:"menu", el:"Ο κατάλογος", pron:"O katalogos", tr:"Menü / Yemek listesi", ex:"Μπορούμε να δούμε τον κατάλογο;", exPron:"Borume na thume ton katalogo?", exTr:"Menüyü görebilir miyiz?"},
   {u:"3. Taverna, Yeme & İçme", key:"bill", el:"Ο λογαριασμός", pron:"O logariasmos", tr:"Hesap", ex:"Παρακαλώ, φέρτε μας τον λογαριασμό.", exPron:"Parakalo, ferte mas ton logariasmo.", exTr:"Lütfen, bize hesabı getirin."},
   {u:"3. Taverna, Yeme & İçme", key:"water", el:"Νερό", pron:"Nero", tr:"Su", ex:"Θέλουμε ένα μπουκάλι κρύο νερό.", exPron:"Thelume ena bukali krio nero.", exTr:"Bir şişe soğuk su istiyoruz."},
@@ -211,7 +224,13 @@ const GREEK_WORDS = [
   {u:"3. Taverna, Yeme & İçme", key:"tsipouro", el:"Τσίπουρο χωρίς γλυκάνισο", pron:"Tsipuro horis glikaniso", tr:"Anasonsuz tsipouro", ex:"Ένα καραφάκι τσίπουρο χωρίς γλυκάνισο.", exPron:"Ena karafaki tsipuro horis glikaniso.", exTr:"Bir küçük sürahi anasonsuz tsipouro."},
   {u:"3. Taverna, Yeme & İçme", key:"delicious", el:"Πολύ νόστιμο!", pron:"Poli nostimo!", tr:"Çok lezzetli!", ex:"Όλα ήταν πολύ νόστιμα, συγχαρητήρια!", exPron:"Ola itan poli nostima, sinharitiria!", exTr:"Her şey çok lezzetliydi, tebrikler!"},
   {u:"3. Taverna, Yeme & İçme", key:"ice", el:"Πάγος", pron:"Pagos", tr:"Buz", ex:"Χωρίς πάγο, παρακαλώ.", exPron:"Horis pago, parakalo.", exTr:"Buzsuz olsun, lütfen."},
+  {u:"3. Taverna, Yeme & İçme", key:"tzatziki", el:"Τζατζίκι", pron:"Caciki", tr:"Cacık (koyu kıvamlı)", ex:"Θέλουμε τζατζίκι και πατάτες τηγανητές.", exPron:"Thelume caciki ke patates tiganites.", exTr:"Cacık ve patates kızartması istiyoruz."},
+  {u:"3. Taverna, Yeme & İçme", key:"pork", el:"Χοιρινό / Αρνίσιο / Μοσχάρι", pron:"Hirino / Arnisio / Moshari", tr:"Domuz eti / Kuzu eti / Dana eti", ex:"Έχετε αρνίσια παϊδάκια;", exPron:"Ehete arnisya paidakya?", exTr:"Kuzu pirzolanız var mı?"},
+  {u:"3. Taverna, Yeme & İçme", key:"beer", el:"Μπύρα / Κρασί", pron:"Bira / Krasi", tr:"Bira / Şarap", ex:"Δύο παγωμένες μπύρες, παρακαλώ.", exPron:"Thio pagomenes bires, parakalo.", exTr:"İki buz gibi bira, lütfen."},
+  {u:"3. Taverna, Yeme & İçme", key:"table", el:"Τραπέζι", pron:"Trapezi", tr:"Masa", ex:"Ένα τραπέζι για τέσσερα άτομα.", exPron:"Ena trapezi ya tessera atoma.", exTr:"Dört kişilik bir masa."},
+  {u:"3. Taverna, Yeme & İçme", key:"fork", el:"Πιρούνι / Μαχαίρι / Κουτάλι", pron:"Piruni / Maheri / Kutali", tr:"Çatal / Bıçak / Kaşık", ex:"Μπορείτε να φέρετε ένα καθαρό πιρούνι;", exPron:"Borite na ferete ena katharo piruni?", exTr:"Temiz bir çatal getirebilir misiniz?"},
 
+  // 4. Alışveriş & Pazar
   {u:"4. Alışveriş & Pazar", key:"open", el:"Ανοιχτό", pron:"Anihto", tr:"Açık", ex:"Το σούπερ μάρκετ είναι ανοιχτό σήμερα;", exPron:"To super market ine anihto simera?", exTr:"Süpermarket bugün açık mı?"},
   {u:"4. Alışveriş & Pazar", key:"closed", el:"Κλειστό", pron:"Klisto", tr:"Kapalı", ex:"Την Κυριακή τα μαγαζιά είναι κλειστά.", exPron:"Tin Kiryaki ta magazia ine klista.", exTr:"Pazar günü dükkanlar kapalıdır."},
   {u:"4. Alışveriş & Pazar", key:"card", el:"Κάρτα / Μετρητά", pron:"Karta / Metrita", tr:"Kart / Nakit", ex:"Πληρώνω με κάρτα ή με μετρητά;", exPron:"Plirono me karta i me metrita?", exTr:"Kartla mı nakit mi ödeyeyim?"},
@@ -220,7 +239,12 @@ const GREEK_WORDS = [
   {u:"4. Alışveriş & Pazar", key:"cheap", el:"Φθηνό / Ακριβό", pron:"Fthino / Akrivo", tr:"Ucuz / Pahalı", ex:"Είναι πολύ καλή τιμή, είναι φθηνό.", exPron:"Ine poli kali timi, ine fthino.", exTr:"Çok iyi fiyat, ucuz."},
   {u:"4. Alışveriş & Pazar", key:"bakery", el:"Φούρνος", pron:"Furnos", tr:"Fırın", ex:"Πάω στον φούρνο για τυρόπιτα.", exPron:"Pao ston furno ya tiropita.", exTr:"Peynirli börek için fırına gidiyorum."},
   {u:"4. Alışveriş & Pazar", key:"pharmacy", el:"Φαρμακείο", pron:"Farmakio", tr:"Eczane", ex:"Υπάρχει φαρμακείο εδώ κοντά;", exPron:"Iparhi farmakio etho konda?", exTr:"Buralarda yakında eczane var mı?"},
+  {u:"4. Alışveriş & Pazar", key:"butcher", el:"Κρεοπωλείο", pron:"Kreopolio", tr:"Kasap", ex:"Αγοράσαμε φρέσκο κρέας από το κρεοπωλείο.", exPron:"Agorasame fresko kreas apo to kreopolio.", exTr:"Kasaptan taze et aldık."},
+  {u:"4. Alışveriş & Pazar", key:"market", el:"Λαϊκή αγορά", pron:"Laiki agora", tr:"Semt pazarı", ex:"Σήμερα έχει λαϊκή αγορά στο κέντρο.", exPron:"Simera ehi laiki agora sto kendro.", exTr:"Bugün merkezde semt pazarı var."},
+  {u:"4. Alışveriş & Pazar", key:"discount", el:"Έκπτωση", pron:"Ekptosi", tr:"İndirim", ex:"Έχει έκπτωση είκοσι τοις εκατό.", exPron:"Ehi ekptosi ikosi tis ekato.", exTr:"Yüzde yirmi indirim var."},
+  {u:"4. Alışveriş & Pazar", key:"change", el:"Ρέστα", pron:"Resta", tr:"Para üstü", ex:"Κρατήστε τα ρέστα.", exPron:"Kratiste ta resta.", exTr:"Üstü kalsın."},
 
+  // 5. Yol Tarifi & Ulaşım
   {u:"5. Yol Tarifi & Ulaşım", key:"straight", el:"Ευθεία", pron:"Efthia", tr:"Dümdüz", ex:"Πηγαίνετε ευθεία για διακόσια μέτρα.", exPron:"Piyenete efthia ya thiakosya metra.", exTr:"İki yüz metre dümdüz gidin."},
   {u:"5. Yol Tarifi & Ulaşım", key:"left", el:"Αριστερά", pron:"Aristera", tr:"Sol / Sola", ex:"Στρίψτε αριστερά στο φανάρι.", exPron:"Stripste aristera sto fanari.", exTr:"Trafik ışığında sola dönün."},
   {u:"5. Yol Tarifi & Ulaşım", key:"right", el:"Δεξιά", pron:"Theksia", tr:"Sağ / Sağa", ex:"Η παραλία είναι στα δεξιά σας.", exPron:"I paralia ine sta theksia sas.", exTr:"Plaj sağ tarafınızda."},
@@ -229,7 +253,12 @@ const GREEK_WORDS = [
   {u:"5. Yol Tarifi & Ulaşım", key:"gas", el:"Βενζινάδικο", pron:"Venzinathiko", tr:"Benzin istasyonu", ex:"Χρειάζομαι βενζινάδικο ή φορτιστή.", exPron:"Hriazome venzinathiko i fortisti.", exTr:"Benzin veya şarj istasyonuna ihtiyacım var."},
   {u:"5. Yol Tarifi & Ulaşım", key:"border", el:"Σύνορα / Τελωνείο", pron:"Sinora / Telonio", tr:"Sınır / Gümrük", ex:"Πόση ώρα απέχουν τα σύνορα;", exPron:"Posi ora apehun ta sinora?", exTr:"Sınır ne kadar mesafede?"},
   {u:"5. Yol Tarifi & Ulaşım", key:"beach", el:"Παραλία / Θάλασσα", pron:"Paralia / Thalassa", tr:"Plaj / Deniz", ex:"Πάμε για μπάνιο στη θάλασσα.", exPron:"Pame ya banyo sti thalassa.", exTr:"Denize yüzmeye gidiyoruz."},
+  {u:"5. Yol Tarifi & Ulaşım", key:"port", el:"Λιμάνι / Πλοίο", pron:"Limani / Plio", tr:"Liman / Gemi (Feribot)", ex:"Το πλοίο φεύγει από το λιμάνι στις εννέα.", exPron:"To plio fevyi apo to limani stis ennea.", exTr:"Feribot limandan saat dokuzda kalkıyor."},
+  {u:"5. Yol Tarifi & Ulaşım", key:"square", el:"Πλατεία", pron:"Platia", tr:"Meydan", ex:"Θα συναντηθούμε στην κεντρική πλατεία.", exPron:"Tha sinandithume stin kendriki platia.", exTr:"Merkez meydanda buluşacağız."},
+  {u:"5. Yol Tarifi & Ulaşım", key:"village", el:"Χωριό", pron:"Horyo", tr:"Köy", ex:"Αυτό το χωριό έχει πολύ ωραίες ταβέρνες.", exPron:"Afto to horyo ehi poli orees tavernes.", exTr:"Bu köyün çok güzel tavernaları var."},
+  {u:"5. Yol Tarifi & Ulaşım", key:"road", el:"Δρόμος / Αυτοκινητόδρομος", pron:"Thromos / Aftokinitothromos", tr:"Yol / Otoyol", ex:"Ο δρόμος είναι καλός και γρήγορος.", exPron:"O thromos ine kalos ke grigoros.", exTr:"Yol güzel ve hızlı."},
 
+  // 6. Zaman & Günlük İfadeler
   {u:"6. Zaman & Günlük İfadeler", key:"today", el:"Σήμερα", pron:"Simera", tr:"Bugün", ex:"Σήμερα έχει πολύ ωραίο καιρό.", exPron:"Simera ehi poli oreo kero.", exTr:"Bugün hava çok güzel."},
   {u:"6. Zaman & Günlük İfadeler", key:"tomorrow", el:"Αύριο", pron:"Avrio", tr:"Yarın", ex:"Αύριο το πρωί θα φύγουμε νωρίς.", exPron:"Avrio to proi tha figume noris.", exTr:"Yarın sabah erken yola çıkacağız."},
   {u:"6. Zaman & Günlük İfadeler", key:"yesterday", el:"Χθες", pron:"Hthes", tr:"Dün", ex:"Χθες φάγαμε σε μια ωραία ταβέρνα.", exPron:"Hthes fagame se mia orea taverna.", exTr:"Dün güzel bir tavernada yemek yedik."},
@@ -237,7 +266,27 @@ const GREEK_WORDS = [
   {u:"6. Zaman & Günlük İfadeler", key:"wait", el:"Περιμένετε", pron:"Perimenete", tr:"Bekleyin", ex:"Περιμένετε ένα λεπτό, παρακαλώ.", exPron:"Perimenete ena lepto, parakalo.", exTr:"Bir dakika bekleyin, lütfen."},
   {u:"6. Zaman & Günlük İfadeler", key:"help", el:"Βοήθεια!", pron:"Voithia!", tr:"Yardım! / İmdat!", ex:"Μπορείτε να με βοηθήσετε;", exPron:"Borite na me voithisete?", exTr:"Bana yardım edebilir misiniz?"},
   {u:"6. Zaman & Günlük İfadeler", key:"problem", el:"Κανένα πρόβλημα", pron:"Kanena provlima", tr:"Sorun değil / Problem yok", ex:"Μην ανησυχείτε, κανένα πρόβλημα.", exPron:"Min anisihite, kanena provlima.", exTr:"Endişelenmeyin, hiç sorun değil."},
-  {u:"6. Zaman & Günlük İfadeler", key:"hot", el:"Ζέστη / Κρύο", pron:"Zesti / Krio", tr:"Sıcak / Soğuk", ex:"Σήμερα κάνει πολλή ζέστη.", exPron:"Simera kani polli zesti.", exTr:"Bugün hava çok sıcak."}
+  {u:"6. Zaman & Günlük İfadeler", key:"hot", el:"Ζέστη / Κρύο", pron:"Zesti / Krio", tr:"Sıcak / Soğuk", ex:"Σήμερα κάνει πολλή ζέστη.", exPron:"Simera kani polli zesti.", exTr:"Bugün hava çok sıcak."},
+  {u:"6. Zaman & Günlük İfadeler", key:"morning_time", el:"Πρωί / Μεσημέρι / Βράδυ", pron:"Proi / Mesimeri / Vrathi", tr:"Sabah / Öğlen / Akşam", ex:"Το βράδυ θα πάμε βόλτα.", exPron:"To vrathi tha pame volta.", exTr:"Akşam yürüyüşe (gezmeye) çıkacağız."},
+  {u:"6. Zaman & Günlük İfadeler", key:"early", el:"Νωρίς / Αργά", pron:"Noris / Arga", tr:"Erken / Geç", ex:"Είναι ακόμα νωρίς, έχουμε χρόνο.", exPron:"Ine akoma noris, ehume hrono.", exTr:"Henüz erken, vaktimiz var."},
+
+  // 7. Konaklama & Otel
+  {u:"7. Konaklama & Otel", key:"hotel", el:"Ξενοδοχείο / Δωμάτιο", pron:"Ksenothohio / Thomatio", tr:"Otel / Oda", ex:"Έχουμε κράτηση για ένα δίκλινο δωμάτιο.", exPron:"Ehume kratisi ya ena thiklino thomatio.", exTr:"Çift kişilik bir oda için rezervasyonumuz var."},
+  {u:"7. Konaklama & Otel", key:"key", el:"Το κλειδί", pron:"To klithi", tr:"Anahtar", ex:"Ορίστε το κλειδί του δωματίου σας.", exPron:"Oriste to klithi tu thomatiu sas.", exTr:"Buyurun odanızın anahtarı."},
+  {u:"7. Konaklama & Otel", key:"breakfast", el:"Πρωινό", pron:"Proino", tr:"Kahvaltı", ex:"Τι ώρα σερβίρεται το πρωινό;", exPron:"Ti ora servirete to proino?", exTr:"Kahvaltı saat kaçta servis ediliyor?"},
+  {u:"7. Konaklama & Otel", key:"towel", el:"Πετσέτα", pron:"Petseta", tr:"Havlu", ex:"Μπορούμε να έχουμε καθαρές πετσέτες;", exPron:"Borume na ehume kathares petsetes?", exTr:"Temiz havlu alabilir miyiz?"},
+  {u:"7. Konaklama & Otel", key:"ac", el:"Κλιματιστικό", pron:"Klimatistiko", tr:"Klima", ex:"Το κλιματιστικό δεν δουλεύει καλά.", exPron:"To klimatistiko then thulevi kala.", exTr:"Klima iyi çalışmıyor."},
+  {u:"7. Konaklama & Otel", key:"wifi", el:"Κωδικός Wi-Fi", pron:"Kothikos Wi-Fi", tr:"Wi-Fi şifresi", ex:"Ποιος είναι ο κωδικός για το Wi-Fi;", exPron:"Pyos ine o kothikos ya to Wi-Fi?", exTr:"Wi-Fi şifresi nedir?"},
+
+  // 8. Sayılar & Temel Sıfatlar
+  {u:"8. Sayılar & Sıfatlar", key:"num1", el:"Ένα / Δύο / Τρία", pron:"Ena / Thio / Tria", tr:"Bir / İki / Üç", ex:"Δύο καφέδες και ένα νερό.", exPron:"Thio kafethes ke ena nero.", exTr:"İki kahve ve bir su."},
+  {u:"8. Sayılar & Sıfatlar", key:"num4", el:"Τέσσερα / Πέντε / Έξι", pron:"Tessera / Pende / Eksi", tr:"Dört / Beş / Altı", ex:"Θα μείνουμε πέντε ημέρες.", exPron:"Tha minume pende imeres.", exTr:"Beş gün kalacağız."},
+  {u:"8. Sayılar & Sıfatlar", key:"num10", el:"Δέκα / Είκοσι / Εκατό", pron:"Theka / Ikosi / Ekato", tr:"On / Yirmi / Yüz", ex:"Κοστίζει είκοσι ευρώ.", exPron:"Kostizi ikosi evro.", exTr:"Yirmi Euro tutuyor."},
+  {u:"8. Sayılar & Sıfatlar", key:"big", el:"Μεγάλο / Μικρό", pron:"Megalo / Mikro", tr:"Büyük / Küçük", ex:"Θέλω ένα μικρό μπουκάλι νερό.", exPron:"Thelo ena mikro bukali nero.", exTr:"Küçük bir şişe su istiyorum."},
+  {u:"8. Sayılar & Sıfatlar", key:"good", el:"Καλό / Κακό", pron:"Kalo / Kako", tr:"İyi / Kötü", ex:"Πολύ καλό! Μπράβο!", exPron:"Poli kalo! Bravo!", exTr:"Çok iyi! Bravo!"},
+  {u:"8. Sayılar & Sıfatlar", key:"beautiful", el:"Όμορφο / Ωραίο", pron:"Omorfo / Oreo", tr:"Güzel / Hoş", ex:"Είναι ένα πολύ όμορφο μέρος.", exPron:"Ine ena poli omorfo meros.", exTr:"Çok güzel bir yer."},
+  {u:"8. Sayılar & Sıfatlar", key:"fresh", el:"Φρέσκο", pron:"Fresko", tr:"Taze", ex:"Αυτό το ψωμί είναι πολύ φρέσκο.", exPron:"Afto to psomi ine poli fresko.", exTr:"Bu ekmek çok taze."},
+  {u:"8. Sayılar & Sıfatlar", key:"fast", el:"Γρήγορα / Σιγά", pron:"Grigora / Siga", tr:"Hızlı / Yavaş", ex:"Μιλήστε πιο σιγά, παρακαλώ.", exPron:"Miliste pyo siga, parakalo.", exTr:"Daha yavaş konuşun, lütfen."}
 ];
 
 let allWords = [];
@@ -311,8 +360,10 @@ function updateStats() {
   document.getElementById("statReview").textContent = reviewSet.size;
 }
 
-function flipCard() {
+function handleCardClick(event) {
   if (!currentWord) return;
+  // Sadece butonlara tıklandığında kartı çevirme, kartın geri kalan her yerinde çevir
+  if (event.target.closest("button")) return;
   document.getElementById("cardInner").classList.toggle("is-flipped");
 }
 
@@ -389,19 +440,29 @@ function fetchVisualHint() {
     "hello": "1f44b", "morning": "1f305", "evening": "1f306", "night": "1f319",
     "thanks": "1f64f", "please": "1f932", "sorry": "1f647", "yes": "2705",
     "no": "274c", "ok": "1f44c", "cheers": "1f942", "goodbye": "1f44b",
+    "welcome": "1f917", "howareyou": "1f60a", "bonappetit": "1f37d",
     "want": "1f64b", "dontwant": "1f645", "have": "1f932", "howmuch": "1f4b6",
     "where": "1f4cd", "understand": "1f914", "speak": "1f5e3", "can": "1f44d",
-    "like": "1f60b", "time": "23f0",
+    "like": "1f60b", "time": "23f0", "know": "1f937", "need": "1f64f",
+    "thereis": "1f50d", "whatisthis": "2753",
     "menu": "1f4d6", "bill": "1f9fe", "water": "1f4a7", "bread": "1f35e",
     "meat": "1f969", "fish": "1f41f", "salad": "1f957", "cheese": "1f9c0",
     "octopus": "1f419", "calamari": "1f991", "coffee": "2615", "tsipouro": "1f943",
-    "delicious": "1f60b", "ice": "1f9ca",
+    "delicious": "1f60b", "ice": "1f9ca", "tzatziki": "1f952", "pork": "1f356",
+    "beer": "1f37a", "table": "1fa91", "fork": "1f374",
     "open": "1f7e2", "closed": "1f512", "card": "1f4b3", "receipt": "1f9fe",
     "bag": "1f6cd", "cheap": "1f3f7", "bakery": "1f950", "pharmacy": "1f48a",
+    "butcher": "1f969", "market": "1f9fa", "discount": "1f4b8", "change": "1fa99",
     "straight": "2b06", "left": "2b05", "right": "27a1", "near": "1f6b6",
     "parking": "1f17f", "gas": "26fd", "border": "1f6c2", "beach": "1f3d6",
+    "port": "26f4", "square": "1f3db", "village": "1f3e1", "road": "1f6e3",
     "today": "1f4c5", "tomorrow": "23ed", "yesterday": "23ee", "now": "23f1",
-    "wait": "23f3", "help": "1f198", "problem": "1f44d", "hot": "1f321"
+    "wait": "23f3", "help": "1f198", "problem": "1f44d", "hot": "1f321",
+    "morning_time": "1f305", "early": "23f0",
+    "hotel": "1f3e8", "key": "1f511", "breakfast": "1f950", "towel": "1f9fa",
+    "ac": "2744", "wifi": "1f4f6",
+    "num1": "0031-20e3", "num4": "0034-20e3", "num10": "1f51f",
+    "big": "1f418", "good": "1f44d", "beautiful": "2728", "fresh": "1f33f", "fast": "26a1"
   };
 
   if (currentWord.key && hexMap[currentWord.key]) {
